@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.15" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\GlucoInsight.ServiceDefaults\GlucoInsight.ServiceDefaults.csproj" />
+    <ProjectReference Include="..\GlucoInsight.Infrastructure\GlucoInsight.Infrastructure.csproj" />
+    <ProjectReference Include="..\GlucoInsight.Domain\GlucoInsight.Domain.csproj" />
+  </ItemGroup>
+
+</Project>

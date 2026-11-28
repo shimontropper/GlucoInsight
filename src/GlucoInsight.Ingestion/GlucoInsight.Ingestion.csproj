@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk.Worker">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>dotnet-GlucoInsight.Ingestion-c8dd5aea-1d5f-4ebd-9f41-e7768e734d7e</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.15" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\GlucoInsight.ServiceDefaults\GlucoInsight.ServiceDefaults.csproj" />
+    <ProjectReference Include="..\GlucoInsight.Infrastructure\GlucoInsight.Infrastructure.csproj" />
+    <ProjectReference Include="..\GlucoInsight.Domain\GlucoInsight.Domain.csproj" />
+  </ItemGroup>
+</Project>

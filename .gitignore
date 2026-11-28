@@ -1,0 +1,60 @@
+# ---- .NET / Visual Studio / Rider ----
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+.vs/
+.idea/
+*.user
+*.suo
+*.userprefs
+*.rsuser
+TestResults/
+[Tt]est[Rr]esult*/
+*.trx
+coverage*.json
+coverage*.xml
+*.coverage
+artifacts/
+publish/
+*.nupkg
+*.snupkg
+appsettings.*.local.json
+launchSettings.local.json
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+*.egg-info/
+.mypy_cache/
+
+# ---- Data (never commit raw or generated patient-like data) ----
+data/raw/
+data/generated/
+data/synthea/
+*.parquet
+*.db
+
+# ---- Models (large binaries; keep metadata only) ----
+models/**/*.onnx
+models/**/*.pkl
+models/**/*.joblib
+
+# ---- Secrets and environment ----
+.env
+.env.*
+*.pfx
+*.pem
+secrets.json
+
+# ---- OS / editors ----
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json

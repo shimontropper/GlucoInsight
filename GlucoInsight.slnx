@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/GlucoInsight.Api/GlucoInsight.Api.csproj" />
+    <Project Path="src/GlucoInsight.AppHost/GlucoInsight.AppHost.csproj" />
+    <Project Path="src/GlucoInsight.Domain/GlucoInsight.Domain.csproj" />
+    <Project Path="src/GlucoInsight.Infrastructure/GlucoInsight.Infrastructure.csproj" />
+    <Project Path="src/GlucoInsight.Ingestion/GlucoInsight.Ingestion.csproj" />
+    <Project Path="src/GlucoInsight.ServiceDefaults/GlucoInsight.ServiceDefaults.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/GlucoInsight.Api.Tests/GlucoInsight.Api.Tests.csproj" />
+    <Project Path="tests/GlucoInsight.Domain.Tests/GlucoInsight.Domain.Tests.csproj" />
+  </Folder>
+</Solution>
