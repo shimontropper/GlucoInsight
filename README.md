@@ -58,6 +58,23 @@ This one command starts:
 - **Stop** with `Ctrl+C`; Aspire removes the containers, the data volume stays. If the AppHost is killed hard, old `fhir-*` / `postgres-*` containers can be left behind; remove them with `docker rm -f <name>`.
 - **Reset all data:** stop the AppHost, then `docker volume rm glucoinsight-postgres-data`.
 
+### Load synthetic patients (Synthea)
+
+Prerequisites: Java 17+ and the system running (see above). All data is **synthetic**.
+
+```powershell
+# 1. Generate patients with type 2 diabetes (downloads Synthea v4.0.0 once, ~200 MB)
+.\tools\synthea\Generate-Cohort.ps1
+
+# 2. Load them into the FHIR server and print counts
+dotnet run --project tools/FhirLoader -- --input data/synthea/dev/fhir
+```
+
+- Output goes to `data/synthea/<name>/fhir` (git-ignored). Same parameters + same seed = same patients.
+- Loading is safe to repeat: patients are written with `PUT`, so a second run updates instead of duplicating.
+- Size and time (measured): ~3 MB of FHIR JSON per patient; 100 kept patients take ~6 min to generate and ~20 min to load. See [PBI-03](docs/pbi/PBI-03-synthetic-cohort.md) before generating thousands.
+- Example queries: [docs/fhir-queries.http](docs/fhir-queries.http).
+
 ### Python
 
 ```powershell

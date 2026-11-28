@@ -23,8 +23,10 @@ Every PBI and feature has an explanatory document with UML diagrams (Mermaid). D
 |---|---|---|---|
 | PBI-01 — Solution skeleton and repository | F0 | Done | [PBI-01](pbi/PBI-01-solution-skeleton.md) |
 | PBI-02 — Local FHIR server and database via Aspire | F1 | Done | [PBI-02](pbi/PBI-02-fhir-postgres.md) |
+| PBI-03 — Generate and load a synthetic diabetic cohort | F1 | Done | [PBI-03](pbi/PBI-03-synthetic-cohort.md) |
 
 ## Other
 
+- [Example FHIR queries](fhir-queries.http) — 5 searches against the loaded cohort
 - [Templates](templates/) — `pbi-template.md`, `feature-template.md`
 - [Architecture decision records](adr/)

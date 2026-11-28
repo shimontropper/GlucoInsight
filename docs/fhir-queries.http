@@ -1,0 +1,58 @@
+### GlucoInsight — example FHIR queries (SYNTHETIC DATA ONLY)
+#
+# Run these against the local HAPI FHIR server started by the Aspire AppHost
+# (`dotnet run --project src/GlucoInsight.AppHost`), after loading the cohort (PBI-03).
+#
+# How to run: open this file in Visual Studio, Rider, or VS Code with the "REST Client"
+# extension and click "Send Request" above a query.
+#
+# Codes used:
+#   SNOMED CT 44054006 = Diabetes mellitus type 2
+#   LOINC 4548-4       = Hemoglobin A1c (HbA1c), % of total hemoglobin
+#
+# Patient ids are Synthea's UUIDs (the loader writes them with PUT), so they are stable:
+# the example id below exists after loading the default cohort
+# (Generate-Cohort.ps1 with its defaults: 100 kept patients, seed 42). Any id from query 1 also works.
+
+@fhir = http://localhost:8090/fhir
+@patientId = 32431c23-b24a-ad0c-4042-fb2dfd6b282e
+
+### 1. Patients with type 2 diabetes
+# Patient   = demographics (name, gender, birth date, address) of one person.
+# Condition = a diagnosis or problem (here: type 2 diabetes), linked to a Patient.
+# `_has:Condition:patient:code=...` is a "reverse chain": return Patients that are
+# referenced by a Condition (through Condition.patient) with this code.
+GET {{fhir}}/Patient?_has:Condition:patient:code=http://snomed.info/sct|44054006&_count=10
+Accept: application/fhir+json
+
+### 2. HbA1c results, newest first
+# Observation = one measurement or test result (lab value, vital sign, survey answer).
+# HbA1c shows average blood glucose over about 3 months; it is the main diabetes control measure.
+# The value is in Observation.valueQuantity (value + unit "%"); the date in effectiveDateTime.
+GET {{fhir}}/Observation?code=http://loinc.org|4548-4&_sort=-date&_count=20
+Accept: application/fhir+json
+
+### 3. HbA1c results above 7 %
+# `value-quantity=gt7` compares the numeric value. 7 % is a common treatment target for adults
+# in guidelines; here it is only an example threshold for analysis, not clinical advice.
+GET {{fhir}}/Observation?code=http://loinc.org|4548-4&value-quantity=gt7&_count=20
+Accept: application/fhir+json
+
+### 4. Encounters (visits) of one patient, newest first
+# Encounter = one interaction with the health system: a GP visit, an emergency visit,
+# a hospital stay. Encounter.class says which (AMB = ambulatory, EMER, IMP = inpatient),
+# Encounter.period gives start and end. Readmission analysis (F4) is built on inpatient encounters.
+GET {{fhir}}/Encounter?patient={{patientId}}&_sort=-date&_count=50
+Accept: application/fhir+json
+
+### 5. Everything about one patient
+# `$everything` is a FHIR operation that returns the Patient and all resources that refer to it
+# (Conditions, Observations, Encounters, MedicationRequests, Procedures, ...) as one Bundle,
+# in pages of `_count` entries. This is how a full record is exported for one person.
+GET {{fhir}}/Patient/{{patientId}}/$everything?_count=200
+Accept: application/fhir+json
+
+### Bonus: counts only (no resources returned)
+# `_summary=count` returns just Bundle.total. Useful to check a load.
+GET {{fhir}}/Observation?code=http://loinc.org|4548-4&_summary=count
+Accept: application/fhir+json
