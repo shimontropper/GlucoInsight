@@ -6,7 +6,7 @@ An educational diabetes care analytics platform: FHIR data ingestion, population
 
 ## Status
 
-Work in progress. The backlog of features, PBIs and tasks lives in `../backlog.md`.
+Work in progress. Progress, design and UML diagrams for every feature and PBI are in [docs/](docs/README.md).
 
 ## Stack
 

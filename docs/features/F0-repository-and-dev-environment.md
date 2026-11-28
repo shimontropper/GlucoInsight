@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Done (not yet committed or pushed) |
+| **Status** | Done — public repo: https://github.com/shimontropper/GlucoInsight |
 | **Weeks** | 3 |
 | **PBIs** | PBI-01 |
 
@@ -129,11 +129,11 @@ flowchart LR
     subgraph Machine["Windows 11 developer machine"]
         Net[".NET 10 SDK 10.0.404<br/>+ Aspire 17 templates"]
         PyRt["Python 3.14<br/>analysis/.venv"]
-        Docker["Docker 24.0.7<br/>(update before PBI-02)"]
+        Docker["Docker Desktop 4.100.1<br/>(engine 29.9.3)"]
         Git["Git 2.45 + GitHub CLI 2.53"]
         Claude["Claude Code<br/>(reads CLAUDE.md)"]
     end
-    Git -.->|"planned"| GH[("GitHub repo")]
+    Git -->|push| GH[("GitHub<br/>shimontropper/GlucoInsight")]
 ```
 
 ## 5. Key decisions
@@ -161,8 +161,7 @@ Candidates for the first ADRs: "Use Aspire for local orchestration" and "Python 
 
 ## 8. Known limitations and next steps
 
-- Not committed or pushed yet; no GitHub repo.
-- AppHost dashboard not launched yet.
-- Docker needs updating before containers are added.
+- AppHost dashboard not launched yet (PBI-02).
+- No CI yet; the quality gate runs locally until Feature F3 adds GitHub Actions.
 
 **Next feature:** F1 — FHIR data platform (PBI-02 to PBI-05).

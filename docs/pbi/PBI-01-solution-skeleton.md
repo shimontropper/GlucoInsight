@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Feature** | [F0 — Repository and dev environment](../features/F0-repository-and-dev-environment.md) |
-| **Status** | Done (not yet committed) |
+| **Status** | Done — committed `2a43033`, pushed to [GitHub](https://github.com/shimontropper/GlucoInsight) |
 | **Week** | 3 |
 | **Estimate / actual** | 1.5h / ~1.5h (plus .NET SDK install) |
 | **Branch** | `main` (first commit of the repo) |
@@ -18,7 +18,7 @@ This PBI creates the empty-but-runnable shape of GlucoInsight: a git repository,
 
 | Criterion | Result | Evidence |
 |---|---|---|
-| Repo with README (purpose + disclaimer), LICENSE, `.gitignore` (incl. `data/raw/`), `CLAUDE.md` | ✅ | Local git repo on `main`; GitHub repo not created yet |
+| Repo with README (purpose + disclaimer), LICENSE, `.gitignore` (incl. `data/raw/`), `CLAUDE.md` | ✅ | Public repo: https://github.com/shimontropper/GlucoInsight |
 | `dotnet build` passes | ✅ | 0 warnings, 0 errors (warnings are errors) |
 | `dotnet test` passes | ✅ | 2 tests passed (`LoincCodesTests`, `ApiInfoEndpointTests`) |
 | Python env installs; `pytest` and `ruff` run | ✅ | 8 tests passed; `ruff check .` → "All checks passed!" |
@@ -268,9 +268,9 @@ Expected: `8 passed` and `All checks passed!`.
 
 ## 9. Open items and next steps
 
-- [ ] First commit on `main`.
-- [ ] Create the GitHub repo (public or private) and push.
-- [ ] Update Docker Desktop (24.0.7 is old) before PBI-02.
+- [x] First commit on `main` (`2a43033`).
+- [x] Public GitHub repo created and pushed: https://github.com/shimontropper/GlucoInsight
+- [x] Docker Desktop upgraded 4.26.1 → 4.100.1 (engine 29.9.3); the old version crashed because its WSL engine distros were missing. `hello-world` runs.
 - [ ] Run the AppHost dashboard once (part of PBI-02).
 
 **Next:** PBI-02 — add the HAPI FHIR server and PostgreSQL to the AppHost.
