@@ -34,6 +34,30 @@ dotnet build
 dotnet test
 ```
 
+### Run the whole system (Aspire)
+
+Prerequisites: .NET 10 SDK and Docker Desktop (running).
+
+```powershell
+dotnet run --project src/GlucoInsight.AppHost
+```
+
+This one command starts:
+
+| Resource | What it is | Where |
+|---|---|---|
+| `postgres` | PostgreSQL 18 with databases `glucoinsight` (analytics) and `hapi` (FHIR storage); data kept in the Docker volume `glucoinsight-postgres-data` | port chosen by Aspire (see dashboard) |
+| `fhir` | HAPI FHIR server (R4), `hapiproject/hapi:v8.12.0-2`, stored in PostgreSQL | http://localhost:8090/fhir |
+| `api` | GlucoInsight API | see dashboard |
+| `ingestion` | FHIR → analytics worker | — |
+
+- **Dashboard:** the console prints a line like `Dashboard: https://localhost:17298/login?t=...`. Open that exact link (the token logs you in).
+- **FHIR server:** `GET http://localhost:8090/fhir/metadata` returns a `CapabilityStatement` with `fhirVersion` `4.0.1`.
+- **Be patient on start:** HAPI FHIR is a large Java app. The **first** start takes about **2.5 minutes** (it creates its database tables); later starts take about **1.5 minutes**. Until then the dashboard shows `fhir` as *Unhealthy* / starting and `ingestion` as *Waiting* — that is expected.
+- **HTTPS:** use the default launch profile (as above). The `http` profile (`--launch-profile http`) fails unless you set `ASPIRE_ALLOW_UNSECURED_TRANSPORT=true`. If the browser warns about the certificate, run `dotnet dev-certs https --trust` once.
+- **Stop** with `Ctrl+C`; Aspire removes the containers, the data volume stays. If the AppHost is killed hard, old `fhir-*` / `postgres-*` containers can be left behind; remove them with `docker rm -f <name>`.
+- **Reset all data:** stop the AppHost, then `docker volume rm glucoinsight-postgres-data`.
+
 ### Python
 
 ```powershell
